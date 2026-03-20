@@ -1,0 +1,124 @@
+:root{
+  --cream: #FAF7F2;
+  --sage: #7A9E87;
+  --sage-dark: #4D7A5F;
+  --terracotta: #C4714A;
+  --gold: #D4A853;
+  --charcoal: #2C2C2C;
+
+  --radius-card: 20px;
+  --radius-pill: 50px;
+  --shadow-warm: 0 18px 40px rgba(44,44,44,0.08);
+}
+
+html, body{
+  height: 100%;
+}
+
+body{
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,h2,h3,h4,h5{
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.cn-navbar{
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(44,44,44,0.08);
+}
+
+.cn-brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.cn-mark{
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sage), var(--terracotta));
+  box-shadow: 0 10px 22px rgba(44,44,44,0.10);
+}
+
+.cn-shell{
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-warm);
+  border: 1px solid rgba(44,44,44,0.08);
+  padding: 20px;
+}
+
+.btn{
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.btn-primary{
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.btn-primary:hover{
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+.btn-outline-primary{
+  border-color: var(--sage);
+  color: var(--sage-dark);
+}
+.btn-outline-primary:hover{
+  background: rgba(122,158,135,0.12);
+  border-color: var(--sage-dark);
+  color: var(--sage-dark);
+}
+.btn-terracotta{
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fff;
+}
+.btn-terracotta:hover{
+  filter: brightness(0.95);
+}
+
+.form-control, .form-select{
+  border-radius: 14px;
+  border-color: rgba(44,44,44,0.16);
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(122,158,135,0.65);
+  box-shadow: 0 0 0 0.25rem rgba(122,158,135,0.20);
+}
+
+.card{
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-warm);
+  border: 1px solid rgba(44,44,44,0.08);
+}
+
+.badge{
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.cn-muted{
+  color: rgba(44,44,44,0.68);
+}
+
+.cn-skip{
+  position:absolute;
+  left: 12px;
+  top: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(44,44,44,0.10);
+  z-index: 2000;
+}

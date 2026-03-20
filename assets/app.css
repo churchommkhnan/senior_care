@@ -1,0 +1,136 @@
+/* SeniorCare Network UI (Bootstrap-first).
+ * Theme goals:
+ * - Friendly + trustworthy (Soft Blue primary)
+ * - Low-glare off-white surfaces
+ * - High contrast text for accessibility
+ */
+
+:root {
+  /* Requested palette */
+  --scn-primary: #60a5fa; /* soft blue */
+  --scn-secondary: #9ca3af; /* warm gray */
+  --scn-bg: #f9fafb; /* off-white */
+  --scn-text: #1f2937; /* charcoal */
+  --scn-border: rgba(156, 163, 175, 0.55);
+
+  /* Bootstrap overrides */
+  --bs-primary: var(--scn-primary);
+  --bs-body-bg: var(--scn-bg);
+  --bs-body-color: var(--scn-text);
+}
+
+html, body {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+body.scn-body {
+  background: var(--scn-bg);
+  color: var(--scn-text);
+}
+
+.scn-skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--scn-border);
+  border-radius: 0.5rem;
+  z-index: 1050;
+}
+
+.scn-navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+}
+
+.scn-hamburger {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-image: var(--bs-navbar-toggler-icon-bg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
+
+.scn-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.95), rgba(34, 211, 238, 0.9));
+  box-shadow: 0 8px 20px rgba(96, 165, 250, 0.25);
+}
+
+.scn-shell {
+  background: #ffffff;
+  border: 1px solid var(--scn-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 18px 40px rgba(31, 41, 55, 0.08);
+}
+
+.text-secondary {
+  color: rgba(31, 41, 55, 0.72) !important;
+}
+
+.border-secondary {
+  border-color: var(--scn-border) !important;
+}
+
+/* Backward-compat: older views use bg-black for panels */
+.bg-black {
+  background: #ffffff !important;
+}
+
+.btn,
+.form-control,
+.form-select,
+.card {
+  font-size: 18px;
+}
+
+.focus-ring:focus,
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.55);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--scn-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--scn-border) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(96, 165, 250, 0.85) !important;
+  box-shadow: 0 0 0 0.25rem rgba(96, 165, 250, 0.25) !important;
+}
+
+.table {
+  color: var(--scn-text);
+}
+
+.table thead th {
+  background: rgba(96, 165, 250, 0.12);
+  border-bottom-color: var(--scn-border) !important;
+}
+
+.scn-footer {
+  border-top: 1px solid var(--scn-border);
+  padding-top: 1rem;
+}
+
+.scn-panic {
+  font-weight: 700;
+}
+

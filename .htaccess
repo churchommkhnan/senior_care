@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Block direct web access to internal application folders.
+RewriteRule ^(includes|classes|config|controllers|models|views)(/|$) - [F,L,NC]
+
+# Block sensitive project files.
+RewriteRule ^(schema\.sql|carenest\.sql|debug-.*\.log)$ - [F,L,NC]
+
+# Keep direct access to role pages behind app-level auth checks.
+# (No rewrite needed; requireRole() enforces session + role.)
+

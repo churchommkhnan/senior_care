@@ -1,0 +1,53 @@
+SC-NAN Functions Log (CS251 Scaffold)
+====================================
+This file lists the design functions/methods included in the scaffold so it is easy to
+generate UML Class Diagrams and Sequence Diagrams later.
+
+Important:
+- The CS251 course may require a specific “exact list” of 42 functions. If your course handout
+  provides a different list, replace/adjust entries to match that canonical spec.
+- The entries below reflect the functions actually implemented in this codebase.
+
+1. `MemberPersonaFactory::fromUser()` - Creates the correct persona type (Senior, Family Proxy, Pal) from a `users` row.
+2. `SeniorPersona::canRequestService()` - Determines whether a Senior can create service requests.
+3. `FamilyProxyPersona::canRequestService()` - Determines whether a Family Proxy can create requests for a senior.
+4. `PalPersona::isVerifiedPal()` - Verified Pal check (role + KYC + latest background check passed).
+5. `PalPersona::canAcceptVisit()` - Authorization rule for accepting a visit (only verified pals).
+6. `VisitStateMachine::canTransition()` - Enforces lifecycle transitions (Requested -> Accepted -> Live -> Completed).
+7. `VisitStateMachine::timestampForTransition()` - Chooses which timestamp column to set for each lifecycle transition.
+8. `VisitModel::create()` - Creates a new visit/service request in the `requested` state.
+9. `VisitModel::transitionTo()` - Changes visit state while enforcing valid lifecycle transitions and applying side effects hooks.
+10. `VisitModel::update()` - Updates visit scheduling/details without changing lifecycle status.
+11. `VisitModel::delete()` - Deletes a visit (CRUD requirement for course scaffold).
+12. `VisitModel::triggerPanic()` - Panic Button escalation logic (sets `panic_triggered_at` and moves `escalation_status` to pending).
+13. `VisitModel::requestWelfareCheck()` - Welfare Check trigger logic (sets `welfare_check_requested_at` and moves escalation to pending).
+14. `SilverPointsEngine::deductionForSenior()` - Calculates SilverPoints deduction from complexity and subscription tier.
+15. `SilverPointsEngine::awardForPal()` - Calculates SilverPoints awards for the Pal on completion-related transitions.
+16. `SilverPointsLedgerModel::createEntry()` - Writes an append-only ledger entry (`silver_points_ledger`).
+17. `SilverPointsLedgerModel::entriesByUser()` - Reads ledger entries for a specific user (transaction history).
+18. `SilverPointsLedgerModel::updateEntry()` - CRUD compliance: updates ledger entry fields (primarily for course testing).
+19. `SilverPointsLedgerModel::deleteEntry()` - CRUD compliance: deletes ledger entry fields (primarily for course testing).
+20. `UserModel::create()` - CRUD: inserts a user (role, KYC status, subscription tier).
+21. `UserModel::update()` - CRUD: updates user fields (role/KYC/subscription/email/password).
+22. `UserModel::delete()` - CRUD: deletes a user (cascade deletes related records).
+23. `UserModel::all()` - Lists all users (for admin/demo pages).
+24. `UserModel::findById()` - Reads a single user by id.
+25. `BackgroundCheckModel::create()` - CRUD: inserts a background check row.
+26. `BackgroundCheckModel::all()` - Reads background checks joined to user display name.
+27. `BackgroundCheckModel::findById()` - Reads one background check by id.
+28. `BackgroundCheckModel::update()` - CRUD: updates status/provider reference/completion timestamp.
+29. `BackgroundCheckModel::delete()` - CRUD: deletes a background check.
+30. `SkillBadgeModel::createBadge()` - CRUD: creates a skill badge.
+31. `SkillBadgeModel::updateBadge()` - CRUD: updates skill badge name/description.
+32. `SkillBadgeModel::deleteBadge()` - CRUD: deletes a skill badge.
+33. `SkillBadgeModel::allBadges()` - Lists all skill badges.
+34. `SkillBadgeModel::findBadgeById()` - Reads one badge by id.
+35. `SkillBadgeModel::assignToUser()` - Assigns a badge + level to a user (used by Pal Discovery matching).
+36. `SkillBadgeModel::badgesForUser()` - Reads all badges + levels for a user.
+37. `SkillBadgeModel::removeFromUser()` - Removes a badge assignment from a user.
+38. `SkillBadgeModel::affinityScore()` - Computes affinity (senior skills overlap vs pal skills) as a percent.
+39. `UsersController::handle()` - Coordinates user CRUD actions and renders the course demo pages.
+40. `VisitsController::handle()` - Coordinates visits CRUD plus lifecycle transitions (accept/live/complete) + safety wiring via state model.
+41. `SafetyController::handle()` - Coordinates Panic Button and Welfare Check triggers with persona authorization.
+42. `ServiceRequestController::handle()` - Creates visits dynamically based on the submitted `task_type` form.
+
